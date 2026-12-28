@@ -1,11 +1,22 @@
 <?php
+require_once __DIR__ .'/fonctions/base.php';
+require_once __DIR__ . '/connexion.php';
 
-require __DIR__ . '/connexion.php';
+$projet = lire('SELECT id, nom FROM projet');
+$nom = "Fontaine de Fès";
+$projet = lire(
+    'SELECT * FROM projet WHERE nom = :nom',
+    ['nom' => $nom]
+);
 
-try{
-    $pdo ->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
-    echo "Connexion réussie";
-} catch(PDOException $e) {
-    echo "connexion n'est pas reussite " .$e->getMessage();
-}
+echo "<pre>";
+var_dump($projet);
+print_r($projet);
+echo "</pre>";
+
 ?>
+
+
+
+
+

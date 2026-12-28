@@ -1,2 +1,4 @@
 <?php
-echo 'Bonjour, mon serveur marche. PHP ' . PHP_VERSION;
+require_once __DIR__ . "/vues/en-tete.php"
+
+?>
