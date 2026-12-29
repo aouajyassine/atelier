@@ -39,4 +39,5 @@ function date_valide($date)
 
     return $format && $format->format('Y-m-d') === $date;
 }
+
 ?>
