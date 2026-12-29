@@ -9,10 +9,13 @@ Fatal error: Uncaught Error: Failed opening required '/var/www/html/fonctions/in
 =================================================================================================================================
 ------------------------------------le chemin de file est incorrecte et aussi le nom de la fonction------------------------------
 =================================================================================================================================
-3.: Uncaught Error: Undefined constant "ETATS" in /var/www/html/vues/liste.php:5 Stack trace: #0 /var/www/html/init.php(6): require_once() #1 /var/www/html/index.php(5): require_once('/var/www/html/i...') #2 {main} thrown in
+3. : Uncaught Error: Undefined constant "ETATS" in /var/www/html/vues/liste.php:5 Stack trace: #0 /var/www/html/init.php(6): require_once() #1 /var/www/html/index.php(5): require_once('/var/www/html/i...') #2 {main} thrown in
 /var/www/html/vues/liste.php
 on line 5
 =================================================================================================================================
 ETATS n'est pas defini donc j'ai allé au fishier basse.php et j'est la défifni par le code define("ETATS", ["à faire", "en cours", "terminée"]);
 =================================================================================================================================
 4. Fatal error: Uncaught Error: Call to undefined function e() in /var/www/html/vues/liste.php:6 Stack trace: #0 /var/www/html/init.php(6): require_once() #1 /var/www/html/index.php(5): require_once('/var/www/html/i...') #2 {main} thrown in /var/www/html/vues/liste.php on line 6
+
+
+5. Parse error: syntax error, unexpected variable "$total" in /var/www/html/pannes/panne1.php on line 5
