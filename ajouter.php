@@ -9,8 +9,13 @@ $projets = lister_projets();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $valeurs = nettoyer_tache($_POST);
     $erreurs = valider_tache($valeurs);
+    
+if (empty($erreurs)) {
+        ajouter_tache($valeurs);
+        header('Location: index.php');
+        exit;
+    }
 }
-
 require __DIR__ . '/vues/en-tete.php';
 ?>
 

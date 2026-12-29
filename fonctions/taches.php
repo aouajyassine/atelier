@@ -57,4 +57,16 @@ function valider_tache($tache)
     return $erreurs;
 }
 
+function ajouter_tache($tache)
+{   executer(
+        'INSERT INTO tache (titre, date_limite, etat, projet_id)
+         VALUES (:titre, :date_limite, :etat, :projet_id)',
+        [
+            'titre' => $tache['titre'],
+            'date_limite' => $tache['date_limite'],
+            'etat' => $tache['etat'],
+            'projet_id' => $tache['projet_id'],
+        ]
+    );
+}
 ?>
