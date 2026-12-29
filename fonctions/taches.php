@@ -13,4 +13,16 @@ function taches(){
 
 }
 
+function resumer_par_etat($lignes)
+{
+    $resume = [];
+
+    foreach ($lignes as $ligne) {
+        $etat = $ligne['etat'];
+        $resume[$etat] = ($resume[$etat] ?? 0) + 1;
+    }
+
+    return $resume;
+}
+
 ?>

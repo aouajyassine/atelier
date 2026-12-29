@@ -1,4 +1,5 @@
 
+
 <h1 class="text-3xl font-bold">Les tâches</h1>
 
 <div class="my-6 grid grid-cols-3 gap-3">
@@ -13,13 +14,14 @@
   <tr class="border-b-2 border-stone-900">
     <th class="py-3">Titre</th><th>Date limite</th><th>État</th><th>Projet</th><th></th>
   </tr>
+  <?php foreach ($taches as $ligne): ?>
   <tr class="border-b border-stone-200">
-    <td class="py-3 font-semibold">Un exemple</td>
-    <td>2027-01-01</td>
-    <td>à faire</td>
-    <td>Mon projet</td>
+    <td class="py-3 font-semibold"><?= e($ligne['titre']) ?></td>
+    <td><?= e($ligne['date_limite']) ?></td>
+    <td><?= e($ligne['etat']) ?></td>
+    <td><?= e($ligne['projet']) ?></td>
     <td class="text-right"><!-- Les actions arrivent ici --></td>
   </tr>
+  <?php endforeach; ?>
 </table>
-<p class="mt-4 text-stone-600"><?= count($tache ?? []) ?> ligne(s)</p>
-
+<p class="mt-4 text-stone-600"><?= count($taches) ?> ligne(s)</p>
