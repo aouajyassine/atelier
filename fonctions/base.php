@@ -32,4 +32,11 @@ function executer($sql, $valeurs = [])
 {
     return envoyer($sql, $valeurs)->rowCount();
 }
+
+function date_valide($date)
+{
+    $format = DateTime::createFromFormat('Y-m-d', $date);
+
+    return $format && $format->format('Y-m-d') === $date;
+}
 ?>

@@ -19,3 +19,5 @@ ETATS n'est pas defini donc j'ai allé au fishier basse.php et j'est la défifni
 
 
 5. Parse error: syntax error, unexpected variable "$total" in /var/www/html/pannes/panne1.php on line 5
+
+6. Fatal error: Uncaught Error: Call to undefined function date_valide() in /var/www/html/fonctions/taches.php:45 Stack trace: #0 /var/www/html/ajouter.php(11): valider_tache(Array) #1 {main} thrown in /var/www/html/fonctions/taches.php on line 45

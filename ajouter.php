@@ -6,6 +6,11 @@ $valeurs = [];
 $erreurs = [];
 $projets = lister_projets();
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $valeurs = nettoyer_tache($_POST);
+    $erreurs = valider_tache($valeurs);
+}
+
 require __DIR__ . '/vues/en-tete.php';
 ?>
 

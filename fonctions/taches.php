@@ -31,8 +31,30 @@ function nettoyer_tache($post)
         'titre' => trim($post['titre'] ?? ''),
         'date_limite' => trim($post['date_limite'] ?? ''),
         'etat' => trim($post['etat'] ?? ''),
-        'projet_id' => trim($post['projet_id'] ?? '');
+        'projet_id' => trim($post['projet_id'] ?? ''),
     ];
+}
+function valider_tache($tache)
+{
+    $erreurs = [];
+
+    if (mb_strlen($tache['titre']) < 2) {
+        $erreurs['titre'] = 'Écris au moins 2 caractères.';
+    }
+
+    if (!date_valide($tache['date_limite'])) {
+        $erreurs['date_limite'] = 'Choisis une date valide.';
+    }
+
+    if (!in_array($tache['etat'], ETATS)) {
+        $erreurs['etat'] = 'Choisis un état de la liste.';
+    }
+
+    if (!ctype_digit($tache['projet_id'])) {
+        $erreurs['projet_id'] = 'Choisis un projet.';
+    }
+
+    return $erreurs;
 }
 
 ?>

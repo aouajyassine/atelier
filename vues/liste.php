@@ -20,7 +20,13 @@
     <td><?= e($ligne['date_limite']) ?></td>
     <td><?= e($ligne['etat']) ?></td>
     <td><?= e($ligne['projet']) ?></td>
-    <td class="text-right"><!-- Les actions arrivent ici --></td>
+    <td class="text-right">
+      <a href="modifier.php?id=<?= $ligne['id'] ?>" class="underline">Modifier</a>
+      <form method="post" action="supprimer.php" class="ml-3 inline">
+        <input type="hidden" name="id" value="<?= $ligne['id'] ?>">
+        <button class="text-red-700 underline">Supprimer</button>
+      </form>
+    </td>
   </tr>
   <?php endforeach; ?>
 </table>
