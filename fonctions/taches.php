@@ -69,4 +69,25 @@ function ajouter_tache($tache)
         ]
     );
 }
+function trouver_tache($id)
+{
+    $tache = lire_une('SELECT * FROM tache WHERE id = :id', ['id' => $id]);
+
+    return $tache;
+}
+function modifier_tache($id, $tache)
+{
+    executer(
+        'UPDATE tache
+         SET titre = :titre, date_limite = :date_limite, etat = :etat, projet_id = :projet_id
+         WHERE id = :id',
+        [
+            'titre' => $tache['titre'],
+            'date_limite' => $tache['date_limite'],
+            'etat' => $tache['etat'],
+            'projet_id' => $tache['projet_id'],
+            'id' => $id,
+        ]
+    );
+}
 ?>
