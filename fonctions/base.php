@@ -1,4 +1,10 @@
 <?php
+
+define("ETATS", ["à faire", "en cours", "terminée"]);
+
+function e($valeur) {
+    return htmlspecialchars($valeur, ENT_QUOTES, 'UTF-8');
+}
 // Envoie une requête et ses valeurs à MySQL
 function envoyer($sql, $valeurs)
 {
