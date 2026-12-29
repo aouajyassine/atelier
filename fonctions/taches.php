@@ -25,5 +25,14 @@ function resumer_par_etat($lignes)
     return $resume;
 }
 
+function nettoyer_tache($post)
+{
+    return [
+        'titre' => trim($post['titre'] ?? ''),
+        'date_limite' => trim($post['date_limite'] ?? ''),
+        'etat' => trim($post['etat'] ?? ''),
+        'projet_id' => trim($post['projet_id'] ?? '');
+    ];
+}
 
 ?>
