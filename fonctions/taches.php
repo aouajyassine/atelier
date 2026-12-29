@@ -25,4 +25,5 @@ function resumer_par_etat($lignes)
     return $resume;
 }
 
+
 ?>
